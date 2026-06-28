@@ -12,10 +12,9 @@ type releaseInfo struct {
 	Version string
 }
 
-// currentRelease holds metadata about this build.
-// BUG: this release added startup version logging but forgot to initialize
-// currentRelease, so it stays nil and the dereference below panics on boot.
-var currentRelease *releaseInfo
+// currentRelease holds metadata about this build. Initialized so the startup
+// version logging below has a valid value (fixes the 0.1.1 nil-deref panic).
+var currentRelease = &releaseInfo{Version: "0.1.2"}
 
 func main() {
 	mux := http.NewServeMux()
@@ -31,7 +30,6 @@ func main() {
 	})
 
 	addr := ":8080"
-	// Log the running release version on startup.
 	log.Printf("go-example %s listening on %s", currentRelease.Version, addr)
 	if err := http.ListenAndServe(addr, mux); err != nil {
 		log.Fatal(err)
