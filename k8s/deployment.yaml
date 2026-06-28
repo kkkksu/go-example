@@ -13,6 +13,11 @@ spec:
     metadata:
       labels:
         app: go-example
+        # Datadog unified service tagging: the Agent maps these pod labels to
+        # the env/service/version tags on this pod's infrastructure metrics.
+        tags.datadoghq.com/env: dev
+        tags.datadoghq.com/service: go-example
+        tags.datadoghq.com/version: "0.1.0"
     spec:
       containers:
         - name: go-example
