@@ -17,11 +17,11 @@ spec:
         # the env/service/version tags on this pod's infrastructure metrics.
         tags.datadoghq.com/env: dev
         tags.datadoghq.com/service: go-example
-        tags.datadoghq.com/version: "0.1.0"
+        tags.datadoghq.com/version: "0.1.1"
     spec:
       containers:
         - name: go-example
-          image: localhost:5001/go-example:0.1.0
+          image: localhost:5001/go-example:0.1.1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
